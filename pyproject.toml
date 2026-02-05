@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thirdparty-yannt-cri"
+version = "0.0.1"
+description = "Yannt Container Interface"
+# Note: No idea the real version required at this time.
+requires-python = ">=3.9"
+
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = true
+
+[project.scripts]
+pparse = "thirdparty.yannt.cri.cli:main"
+
+[project.entry-points."yannt_command"]
+# Register cri as a yannt subcommand
+cri = "thirdparty.yannt.cri.cli.yannt_plugin:register_cri"
+
+# Namespace stub for yannt_cri plugins.
+[project.entry-points."yannt_cri_command"]
+
